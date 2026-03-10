@@ -1,2 +1,3 @@
-# Final-Year-Project
-An AI-based to-do list web application that helps users manage tasks with intelligent assistance. The project combines a Python backend with a web frontend and integrates AI features to enhance task organization and productivity.  This repository contains the initial development version of the project and is still under development.
+# AI Task Manager
+An AI-powered full-stack to-do list web application designed to help users organize tasks efficiently using intelligent suggestions.
+This project is currently under development.
