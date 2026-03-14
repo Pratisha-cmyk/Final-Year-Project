@@ -1,0 +1,21 @@
+sequenceDiagram
+    actor User
+    participant Frontend
+    participant API
+    participant LLM
+    participant Database
+    
+    User->>Frontend: Enter unstructured text
+    Frontend->>API: Extract tasks request
+    API->>LLM: Extract tasks from text
+    LLM-->>API: Extracted tasks list
+    API-->>Frontend: Tasks preview
+    Frontend-->>User: Show extracted tasks
+    
+    User->>Frontend: Confirm tasks
+    Frontend->>API: Create tasks request
+    API->>Database: Save all tasks
+    Database-->>API: Tasks created
+    API-->>Frontend: Creation confirmed
+    Frontend-->>User: Tasks created successfully
+

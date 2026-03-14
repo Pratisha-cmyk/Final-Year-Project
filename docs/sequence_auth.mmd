@@ -1,0 +1,34 @@
+sequenceDiagram
+    actor User
+    participant Frontend
+    participant API
+    participant Database
+    
+    Note over User,Database: User Registration Flow
+    User->>Frontend: Enter registration details
+    Frontend->>API: Register request
+    API->>Database: Check if user exists
+    Database-->>API: User not found
+    API->>Database: Create user
+    Database-->>API: User created
+    API-->>Frontend: Registration successful
+    Frontend-->>User: Redirect to dashboard
+    
+    Note over User,Database: User Login Flow
+    User->>Frontend: Enter credentials
+    Frontend->>API: Login request
+    API->>Database: Find user
+    Database-->>API: User found
+    alt Valid credentials
+        API-->>Frontend: Login successful
+        Frontend-->>User: Redirect to dashboard
+    else Invalid credentials
+        API-->>Frontend: Error message
+        Frontend-->>User: Display error
+    end
+    
+    Note over User,Database: User Logout Flow
+    User->>Frontend: Click logout
+    Frontend->>Frontend: Clear session
+    Frontend-->>User: Redirect to login
+

@@ -1,0 +1,47 @@
+flowchart TD
+    Start([User Opens Tasks Page]) --> LoadTasks[Load Tasks from API]
+    
+    LoadTasks --> Display[Display Task List]
+    
+    Display --> Action{User<br/>Action?}
+    
+    Action -->|Create Task| CreateForm[Open Create Form]
+    Action -->|Filter Tasks| Filter[Apply Filters]
+    Action -->|Complete Task| Complete[Mark as Complete]
+    Action -->|Delete Task| Delete[Delete Task]
+    Action -->|Update Task| Update[Update Task]
+    
+    CreateForm --> FillForm[Fill Task Details<br/>Title, Priority, Deadline]
+    FillForm --> SubmitCreate[Submit Create]
+    SubmitCreate --> SaveTask[Save to Database]
+    SaveTask --> Refresh[Refresh Task List]
+    Refresh --> Display
+    
+    Filter --> SelectStatus[Select Status Filter]
+    SelectStatus --> SelectCategory[Select Category Filter]
+    SelectCategory --> ApplyFilter[Apply Filters]
+    ApplyFilter --> Display
+    
+    Complete --> ConfirmComplete{Confirm?}
+    ConfirmComplete -->|No| Display
+    ConfirmComplete -->|Yes| UpdateStatus[Update Status to Completed]
+    UpdateStatus --> HideTask[Hide from List]
+    HideTask --> Display
+    
+    Delete --> ConfirmDelete{Confirm<br/>Delete?}
+    ConfirmDelete -->|No| Display
+    ConfirmDelete -->|Yes| RemoveTask[Remove from Database]
+    RemoveTask --> Display
+    
+    Update --> EditForm[Edit Task Fields]
+    EditForm --> SubmitUpdate[Submit Update]
+    SubmitUpdate --> SaveUpdate[Save Changes]
+    SaveUpdate --> Display
+    
+    style Start fill:#90EE90
+    style Action fill:#E6E6FA
+    style ConfirmComplete fill:#FFE4B5
+    style ConfirmDelete fill:#FFE4B5
+
+
+

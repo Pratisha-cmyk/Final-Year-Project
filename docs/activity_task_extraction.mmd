@@ -1,0 +1,68 @@
+flowchart TD
+    Start([User Navigates to Task Extraction]) --> CheckAuth{User<br/>Authenticated?}
+    
+    CheckAuth -->|No| RedirectLogin[Redirect to Login]
+    RedirectLogin --> End1([End])
+    
+    CheckAuth -->|Yes| ShowExtractor[Show Task Extractor Component]
+    ShowExtractor --> EnterText[User Enters Unstructured Text<br/>Example: Finish report by Friday, call mom]
+    
+    EnterText --> ValidateText{Text<br/>Valid?}
+    ValidateText -->|No| ShowTextError[Show Error: Text required]
+    ShowTextError --> EnterText
+    
+    ValidateText -->|Yes| SubmitExtract[Click Extract Tasks Button]
+    SubmitExtract --> AddToken[Add JWT Token to Request]
+    AddToken --> CallExtractAPI[Call Task Extraction API]
+    
+    CallExtractAPI --> VerifyToken{Token<br/>Valid?}
+    VerifyToken -->|No| AuthError[Show Auth Error]
+    AuthError --> RedirectLogin
+    
+    VerifyToken -->|Yes| GetCurrentDate[Get Current Date Context]
+    GetCurrentDate --> SendToOpenAI[Send Text to OpenAI API<br/>with date context]
+    
+    SendToOpenAI --> ExtractTasks[OpenAI Extracts Tasks]
+    ExtractTasks --> ExtractSuccess{Extraction<br/>Successful?}
+    ExtractSuccess -->|No| ExtractError[Show Extraction Error]
+    ExtractError --> EnterText
+    
+    ExtractSuccess -->|Yes| ParseTasks[Parse Extracted Tasks]
+    ParseTasks --> ProcessDates[Process Relative Dates<br/>today, tomorrow, next week]
+    ProcessDates --> ValidateTasks[Validate Task Data]
+    
+    ValidateTasks --> DisplayPreview[Display Extracted Tasks Preview]
+    DisplayPreview --> ShowTaskList[Show List of Extracted Tasks<br/>with Title, Priority, Deadline]
+    
+    ShowTaskList --> UserReview{User<br/>Review}
+    UserReview -->|Edit Tasks| EditTasks[Edit Task Details]
+    EditTasks --> DisplayPreview
+    
+    UserReview -->|Cancel| CancelExtract[Cancel Extraction]
+    CancelExtract --> EnterText
+    
+    UserReview -->|Confirm| ConfirmCreate[Click Create Tasks Button]
+    ConfirmCreate --> PrepareBatch[Prepare Task Batch]
+    PrepareBatch --> CallBatchAPI[Call Create Tasks Batch API]
+    
+    CallBatchAPI --> BatchSuccess{Tasks<br/>Created?}
+    BatchSuccess -->|No| BatchError[Show Batch Creation Error]
+    BatchError --> UserReview
+    
+    BatchSuccess -->|Yes| ShowSuccess[Show Success Message]
+    ShowSuccess --> ClearForm[Clear Text Input]
+    ClearForm --> RefreshTaskList[Refresh Main Task List]
+    RefreshTaskList --> NavigateTasks[Navigate to Tasks Page]
+    NavigateTasks --> End2([End])
+    
+    style Start fill:#90EE90
+    style End1 fill:#FFB6C1
+    style End2 fill:#FFB6C1
+    style CheckAuth fill:#FFE4B5
+    style ValidateText fill:#FFE4B5
+    style VerifyToken fill:#FFE4B5
+    style ExtractSuccess fill:#FFE4B5
+    style BatchSuccess fill:#FFE4B5
+    style UserReview fill:#E6E6FA
+    style ExtractTasks fill:#87CEEB
+

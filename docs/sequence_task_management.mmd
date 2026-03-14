@@ -1,0 +1,38 @@
+sequenceDiagram
+    actor User
+    participant Frontend
+    participant API
+    participant Database
+    
+    Note over User,Database: Create Task Flow
+    User->>Frontend: Fill task form
+    Frontend->>API: Create task request
+    API->>Database: Save task
+    Database-->>API: Task created
+    API-->>Frontend: Task saved
+    Frontend-->>User: Task displayed
+    
+    Note over User,Database: Update Task Flow
+    User->>Frontend: Mark task as completed
+    Frontend->>API: Update task request
+    API->>Database: Update task status
+    Database-->>API: Task updated
+    API-->>Frontend: Update confirmed
+    Frontend-->>User: Task marked completed
+    
+    Note over User,Database: Delete Task Flow
+    User->>Frontend: Delete task
+    Frontend->>API: Delete task request
+    API->>Database: Remove task
+    Database-->>API: Task deleted
+    API-->>Frontend: Deletion confirmed
+    Frontend-->>User: Task removed
+    
+    Note over User,Database: View Tasks Flow
+    User->>Frontend: View tasks
+    Frontend->>API: Get tasks request
+    API->>Database: Retrieve tasks
+    Database-->>API: Tasks list
+    API-->>Frontend: Tasks data
+    Frontend-->>User: Display tasks
+

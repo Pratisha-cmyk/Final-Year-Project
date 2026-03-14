@@ -1,0 +1,37 @@
+flowchart TD
+    Start([User Opens Mood Detection]) --> EnterText[Enter Mood Text]
+    
+    EnterText --> Validate{Text<br/>Entered?}
+    Validate -->|No| ShowError[Show Error: Text Required]
+    ShowError --> EnterText
+    
+    Validate -->|Yes| Submit[Click Detect Mood]
+    Submit --> SendAPI[Send to Mood Detection API]
+    
+    SendAPI --> CallOpenAI[OpenAI Analyzes Text]
+    CallOpenAI --> GetMood[Get Mood Result]
+    
+    GetMood --> SaveDB[Save to Mood History]
+    SaveDB --> Display[Display Result]
+    
+    Display --> ShowEmoji[Show Mood Emoji]
+    ShowEmoji --> ShowConfidence[Show Confidence %]
+    ShowConfidence --> ShowReasoning[Show Reasoning]
+    
+    ShowReasoning --> NextAction{Next<br/>Action?}
+    NextAction -->|View Schedule| GoSchedule[Go to Schedule]
+    NextAction -->|Detect Again| EnterText
+    NextAction -->|Go to Tasks| GoTasks[Go to Tasks]
+    
+    GoSchedule --> End1([End])
+    GoTasks --> End2([End])
+    
+    style Start fill:#90EE90
+    style End1 fill:#FFB6C1
+    style End2 fill:#FFB6C1
+    style Validate fill:#FFE4B5
+    style NextAction fill:#E6E6FA
+    style CallOpenAI fill:#87CEEB
+
+
+

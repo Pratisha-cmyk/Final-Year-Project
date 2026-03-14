@@ -1,0 +1,62 @@
+flowchart TD
+    Start([User Navigates to Mood Detection]) --> CheckAuth{User<br/>Authenticated?}
+    
+    CheckAuth -->|No| RedirectLogin[Redirect to Login]
+    RedirectLogin --> End1([End])
+    
+    CheckAuth -->|Yes| ShowMoodInput[Show Mood Input Component]
+    ShowMoodInput --> EnterText[User Enters Mood Text]
+    
+    EnterText --> ValidateText{Text<br/>Valid?}
+    ValidateText -->|No| ShowError[Show Error: Text required]
+    ShowError --> EnterText
+    
+    ValidateText -->|Yes| SubmitMood[Submit Mood Text]
+    SubmitMood --> AddToken[Add JWT Token to Request]
+    AddToken --> CallAPI[Call Mood Detection API]
+    
+    CallAPI --> VerifyToken{Token<br/>Valid?}
+    VerifyToken -->|No| AuthError[Show Auth Error]
+    AuthError --> RedirectLogin
+    
+    VerifyToken -->|Yes| SendToOpenAI[Send Text to OpenAI API]
+    SendToOpenAI --> AnalyzeMood[OpenAI Analyzes Text]
+    
+    AnalyzeMood --> MoodResult{Analysis<br/>Successful?}
+    MoodResult -->|No| APIError[Show API Error]
+    APIError --> EnterText
+    
+    MoodResult -->|Yes| ParseResponse[Parse Mood Response]
+    ParseResponse --> SaveMood[Save Mood to Database]
+    
+    SaveMood --> SaveSuccess{Mood<br/>Saved?}
+    SaveSuccess -->|No| SaveError[Show Save Error]
+    SaveError --> DisplayResult
+    
+    SaveSuccess -->|Yes| DisplayResult[Display Mood Result]
+    DisplayResult --> ShowEmoji[Show Mood Emoji]
+    ShowEmoji --> ShowConfidence[Show Confidence Level]
+    ShowConfidence --> ShowReasoning[Show Reasoning Text]
+    
+    ShowReasoning --> UserAction{User<br/>Action?}
+    UserAction -->|View Schedule| NavigateSchedule[Navigate to Schedule Page]
+    UserAction -->|Detect Another Mood| EnterText
+    UserAction -->|Go to Tasks| NavigateTasks[Navigate to Tasks Page]
+    
+    NavigateSchedule --> End2([End])
+    NavigateTasks --> End3([End])
+    
+    style Start fill:#90EE90
+    style End1 fill:#FFB6C1
+    style End2 fill:#FFB6C1
+    style End3 fill:#FFB6C1
+    style CheckAuth fill:#FFE4B5
+    style ValidateText fill:#FFE4B5
+    style VerifyToken fill:#FFE4B5
+    style MoodResult fill:#FFE4B5
+    style SaveSuccess fill:#FFE4B5
+    style UserAction fill:#E6E6FA
+    style AnalyzeMood fill:#87CEEB
+
+
+

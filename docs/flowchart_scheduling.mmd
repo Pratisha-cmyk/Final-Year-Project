@@ -1,0 +1,49 @@
+flowchart TD
+    Start([User Opens Schedule Page]) --> CheckMood{Current Mood<br/>Available?}
+    
+    CheckMood -->|No| PromptMood[Prompt to Detect Mood]
+    PromptMood --> GoMood[Go to Mood Detection]
+    GoMood --> End1([End])
+    
+    CheckMood -->|Yes| LoadTasks[Load Pending Tasks]
+    LoadTasks --> CheckEmpty{Tasks<br/>Available?}
+    
+    CheckEmpty -->|No| ShowEmpty[Show Empty Message]
+    ShowEmpty --> End2([End])
+    
+    CheckEmpty -->|Yes| SendAPI[Send Mood + Tasks to API]
+    SendAPI --> CallOpenAI[OpenAI Analyzes & Recommends]
+    
+    CallOpenAI --> GetRecs[Get Recommendations]
+    GetRecs --> FilterRecs[Filter Recommended Tasks]
+    FilterRecs --> FilterOther[Filter Other Tasks]
+    
+    FilterOther --> Display[Display Schedule]
+    Display --> ShowRecommended[Show Recommended Section]
+    ShowRecommended --> ShowOther[Show Other Tasks Section]
+    ShowOther --> ShowReasoning[Show Reasoning Text]
+    ShowReasoning --> ShowEnergy[Show Energy Level]
+    
+    ShowEnergy --> NextAction{Next<br/>Action?}
+    NextAction -->|Select Task| GoTask[Go to Task Details]
+    NextAction -->|Update Mood| GoMood2[Go to Mood Detection]
+    NextAction -->|Refresh| LoadTasks
+    NextAction -->|View Tasks| GoTasks[Go to Tasks Page]
+    
+    GoTask --> End3([End])
+    GoMood2 --> End4([End])
+    GoTasks --> End5([End])
+    
+    style Start fill:#90EE90
+    style End1 fill:#FFB6C1
+    style End2 fill:#FFB6C1
+    style End3 fill:#FFB6C1
+    style End4 fill:#FFB6C1
+    style End5 fill:#FFB6C1
+    style CheckMood fill:#FFE4B5
+    style CheckEmpty fill:#FFE4B5
+    style NextAction fill:#E6E6FA
+    style CallOpenAI fill:#87CEEB
+
+
+

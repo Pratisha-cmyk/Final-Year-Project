@@ -1,0 +1,16 @@
+sequenceDiagram
+    actor User
+    participant Frontend
+    participant API
+    participant LLM
+    participant Database
+    
+    User->>Frontend: Enter mood text
+    Frontend->>API: Detect mood request
+    API->>LLM: Analyze text sentiment
+    LLM-->>API: Mood result
+    API->>Database: Save mood history
+    Database-->>API: Saved
+    API-->>Frontend: Mood detected
+    Frontend-->>User: Display mood result
+

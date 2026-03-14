@@ -1,0 +1,43 @@
+@startuml MoodStudy Use Case Diagram
+
+left to right direction
+
+actor User
+actor System
+
+rectangle "MoodStudy System" {
+  User --> (Register)
+  User --> (Login)
+  User --> (Logout)
+  User --> (Detect Mood)
+  User --> (View Mood History)
+  User --> (Create Task)
+  User --> (View Tasks)
+  User --> (Extract Tasks from Text)
+  User --> (Update Task)
+  User --> (Delete Task)
+  User --> (Complete Task)
+  User --> (Filter Tasks)
+  User --> (View Adaptive Schedule)
+  User --> (Predict Procrastination)
+  
+  System --> (Validation)
+  System --> (Task Recommendation)
+  System --> (Task Similarity Analysis)
+  
+  (Register) ..> (Validation) : <<include>>
+  (Login) ..> (Validation) : <<include>>
+  (Detect Mood) ..> (Task Recommendation) : <<include>>
+  (View Adaptive Schedule) ..> (Task Recommendation) : <<include>>
+  (Predict Procrastination) ..> (Task Similarity Analysis) : <<include>>
+  
+  (View Tasks) <.. (Update Task) : <<extend>>
+  (View Tasks) <.. (Delete Task) : <<extend>>
+  (View Tasks) <.. (Complete Task) : <<extend>>
+  (View Tasks) <.. (Filter Tasks) : <<extend>>
+}
+
+@enduml
+
+
+

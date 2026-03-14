@@ -1,0 +1,23 @@
+sequenceDiagram
+    actor User
+    participant Frontend
+    participant API
+    participant Database
+    participant Calculator
+    participant LLM
+    
+    User->>Frontend: Request prediction
+    Frontend->>API: Predict procrastination request
+    API->>Database: Get task history
+    Database-->>API: Task history
+    API->>Calculator: Calculate metrics
+    Calculator-->>API: Base score
+    alt Task title provided
+        API->>Calculator: Calculate task similarity
+        Calculator-->>API: Similarity score
+    end
+    API->>LLM: Analyze and predict
+    LLM-->>API: Prediction with suggestions
+    API-->>Frontend: Prediction result
+    Frontend-->>User: Display prediction
+

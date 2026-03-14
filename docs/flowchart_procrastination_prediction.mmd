@@ -1,0 +1,59 @@
+flowchart TD
+    Start([User Requests Prediction]) --> LoadHistory[Load Task History]
+    
+    LoadHistory --> CheckEmpty{History<br/>Empty?}
+    CheckEmpty -->|Yes| ShowNoHistory[Show: No History Available]
+    ShowNoHistory --> End1([End])
+    
+    CheckEmpty -->|No| CalculateMetrics[Calculate Metrics]
+    
+    CalculateMetrics --> CalcCompletion[Calculate Completion Rate]
+    CalcCompletion --> CalcOverdue[Count Overdue Tasks]
+    CalcOverdue --> CalcDelay[Calculate Average Delay]
+    CalcDelay --> CalcPending[Count High Priority Pending]
+    
+    CalcPending --> GetBaseScore[Calculate Base Score]
+    GetBaseScore --> CheckTask{Current Task<br/>Provided?}
+    
+    CheckTask -->|Yes| CalcSimilarity[Calculate Task Similarity]
+    CalcSimilarity --> FindSimilar[Find Similar Tasks]
+    FindSimilar --> SimilarRate[Calculate Similar Completion Rate]
+    SimilarRate --> AdjustScore[Adjust Score]
+    AdjustScore --> SendAI
+    
+    CheckTask -->|No| SendAI[Send to OpenAI API]
+    
+    SendAI --> Analyze[OpenAI Analyzes Context]
+    Analyze --> GenFactors[Generate Risk Factors]
+    GenFactors --> GenSuggestions[Generate Suggestions]
+    
+    GenSuggestions --> Display[Display Prediction]
+    Display --> ShowLikelihood[Show Likelihood Score]
+    ShowLikelihood --> ShowRisk[Show Risk Level]
+    ShowRisk --> ShowFactors[Show Risk Factors]
+    ShowFactors --> ShowSuggestions[Show Suggestions]
+    ShowSuggestions --> ShowMetrics[Show Metrics Summary]
+    
+    ShowMetrics --> NextAction{Next<br/>Action?}
+    NextAction -->|View Tasks| GoTasks[Go to Tasks]
+    NextAction -->|Refresh| LoadHistory
+    NextAction -->|Create Task| GoCreate[Go to Create Task]
+    NextAction -->|Close| Close[Close View]
+    
+    GoTasks --> End2([End])
+    GoCreate --> End3([End])
+    Close --> End4([End])
+    
+    style Start fill:#90EE90
+    style End1 fill:#FFB6C1
+    style End2 fill:#FFB6C1
+    style End3 fill:#FFB6C1
+    style End4 fill:#FFB6C1
+    style CheckEmpty fill:#FFE4B5
+    style CheckTask fill:#FFE4B5
+    style NextAction fill:#E6E6FA
+    style Analyze fill:#87CEEB
+    style CalcSimilarity fill:#DDA0DD
+
+
+

@@ -1,0 +1,55 @@
+flowchart TD
+    Start([Start]) --> CheckToken{Token<br/>Exists?}
+    
+    CheckToken -->|No| ShowLogin[Show Login Page]
+    CheckToken -->|Yes| VerifyToken[Verify Token]
+    
+    VerifyToken --> Valid{Token<br/>Valid?}
+    Valid -->|No| ShowLogin
+    Valid -->|Yes| ShowDashboard[Show Dashboard]
+    
+    ShowLogin --> UserAction{User<br/>Action?}
+    
+    UserAction -->|Register| RegForm[Registration Form]
+    UserAction -->|Login| LoginForm[Login Form]
+    
+    RegForm --> EnterReg[Enter: Username, Email, Password]
+    EnterReg --> ValidateReg{Valid<br/>Input?}
+    ValidateReg -->|No| ShowRegError[Show Error]
+    ShowRegError --> EnterReg
+    ValidateReg -->|Yes| SubmitReg[Submit Registration]
+    SubmitReg --> HashPass[Hash Password]
+    HashPass --> CreateUser[Create User in DB]
+    CreateUser --> GenTokenReg[Generate JWT Token]
+    GenTokenReg --> StoreReg[Store Token]
+    StoreReg --> ShowDashboard
+    
+    LoginForm --> EnterLogin[Enter: Username/Email, Password]
+    EnterLogin --> ValidateLogin{Valid<br/>Input?}
+    ValidateLogin -->|No| ShowLoginError[Show Error]
+    ShowLoginError --> EnterLogin
+    ValidateLogin -->|Yes| SubmitLogin[Submit Login]
+    SubmitLogin --> FindUser[Find User in DB]
+    FindUser --> CheckPass{Password<br/>Correct?}
+    CheckPass -->|No| ShowLoginError
+    CheckPass -->|Yes| GenTokenLogin[Generate JWT Token]
+    GenTokenLogin --> StoreLogin[Store Token]
+    StoreLogin --> ShowDashboard
+    
+    ShowDashboard --> Logout{Logout?}
+    Logout -->|Yes| ClearToken[Clear Token]
+    ClearToken --> End([End])
+    Logout -->|No| ShowDashboard
+    
+    style Start fill:#90EE90
+    style End fill:#FFB6C1
+    style CheckToken fill:#FFE4B5
+    style Valid fill:#FFE4B5
+    style UserAction fill:#E6E6FA
+    style ValidateReg fill:#FFE4B5
+    style ValidateLogin fill:#FFE4B5
+    style CheckPass fill:#FFE4B5
+    style Logout fill:#FFE4B5
+
+
+

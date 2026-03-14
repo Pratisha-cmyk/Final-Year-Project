@@ -1,0 +1,77 @@
+flowchart TD
+    Start([User Navigates to Tasks]) --> CheckAuth{User<br/>Authenticated?}
+    
+    CheckAuth -->|No| RedirectLogin[Redirect to Login]
+    RedirectLogin --> End1([End])
+    
+    CheckAuth -->|Yes| LoadTasks[Load Tasks from API]
+    LoadTasks --> DisplayTasks[Display Task List]
+    
+    DisplayTasks --> UserAction{User<br/>Action?}
+    
+    UserAction -->|Create Task| ShowTaskForm[Show Task Form]
+    UserAction -->|Filter Tasks| ShowFilters[Show Filter Options]
+    UserAction -->|Complete Task| SelectTask[Select Task]
+    UserAction -->|Delete Task| SelectDelete[Select Task to Delete]
+    UserAction -->|Update Task| SelectUpdate[Select Task to Update]
+    
+    ShowTaskForm --> FillForm[Fill Task Form<br/>Title, Description, Priority, Deadline]
+    FillForm --> ValidateForm{Form<br/>Valid?}
+    ValidateForm -->|No| ShowFormError[Show Validation Errors]
+    ShowFormError --> FillForm
+    ValidateForm -->|Yes| SubmitCreate[Submit Create Task]
+    SubmitCreate --> CallCreateAPI[Call Create Task API]
+    CallCreateAPI --> CreateSuccess{Task<br/>Created?}
+    CreateSuccess -->|No| ShowCreateError[Show Error Message]
+    ShowCreateError --> FillForm
+    CreateSuccess -->|Yes| RefreshList[Refresh Task List]
+    RefreshList --> DisplayTasks
+    
+    ShowFilters --> SelectStatus[Select Status Filter]
+    SelectStatus --> SelectCategory[Select Category Filter]
+    SelectCategory --> ApplyFilter[Apply Filters]
+    ApplyFilter --> CallFilterAPI[Call Get Tasks API with Filters]
+    CallFilterAPI --> DisplayTasks
+    
+    SelectTask --> ConfirmComplete{Confirm<br/>Completion?}
+    ConfirmComplete -->|No| DisplayTasks
+    ConfirmComplete -->|Yes| CallCompleteAPI[Call Update Task API<br/>status: completed]
+    CallCompleteAPI --> CompleteSuccess{Task<br/>Updated?}
+    CompleteSuccess -->|No| ShowCompleteError[Show Error]
+    CompleteSuccess -->|Yes| HideTask[Hide Task from List<br/>or Mark as Completed]
+    HideTask --> DisplayTasks
+    
+    SelectDelete --> ConfirmDelete{Confirm<br/>Deletion?}
+    ConfirmDelete -->|No| DisplayTasks
+    ConfirmDelete -->|Yes| CallDeleteAPI[Call Delete Task API]
+    CallDeleteAPI --> DeleteSuccess{Task<br/>Deleted?}
+    DeleteSuccess -->|No| ShowDeleteError[Show Error]
+    DeleteSuccess -->|Yes| RemoveTask[Remove Task from List]
+    RemoveTask --> DisplayTasks
+    
+    SelectUpdate --> ShowUpdateForm[Show Update Form]
+    ShowUpdateForm --> ModifyFields[Modify Task Fields]
+    ModifyFields --> ValidateUpdate{Changes<br/>Valid?}
+    ValidateUpdate -->|No| ShowUpdateError[Show Validation Error]
+    ShowUpdateError --> ModifyFields
+    ValidateUpdate -->|Yes| SubmitUpdate[Submit Update]
+    SubmitUpdate --> CallUpdateAPI[Call Update Task API]
+    CallUpdateAPI --> UpdateSuccess{Task<br/>Updated?}
+    UpdateSuccess -->|No| ShowUpdateError
+    UpdateSuccess -->|Yes| RefreshList
+    
+    style Start fill:#90EE90
+    style End1 fill:#FFB6C1
+    style CheckAuth fill:#FFE4B5
+    style UserAction fill:#E6E6FA
+    style ValidateForm fill:#FFE4B5
+    style CreateSuccess fill:#FFE4B5
+    style CompleteSuccess fill:#FFE4B5
+    style DeleteSuccess fill:#FFE4B5
+    style UpdateSuccess fill:#FFE4B5
+    style ConfirmComplete fill:#FFE4B5
+    style ConfirmDelete fill:#FFE4B5
+    style ValidateUpdate fill:#FFE4B5
+
+
+

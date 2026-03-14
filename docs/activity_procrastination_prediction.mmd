@@ -1,0 +1,91 @@
+flowchart TD
+    Start([User Requests Procrastination Prediction]) --> CheckAuth{User<br/>Authenticated?}
+    
+    CheckAuth -->|No| RedirectLogin[Redirect to Login]
+    RedirectLogin --> End1([End])
+    
+    CheckAuth -->|Yes| LoadTaskHistory[Load Complete Task History from API]
+    
+    LoadTaskHistory --> HistorySuccess{History<br/>Loaded?}
+    HistorySuccess -->|No| ShowHistoryError[Show Error Loading History]
+    ShowHistoryError --> End2([End])
+    
+    HistorySuccess -->|Yes| CheckEmptyHistory{Task History<br/>Empty?}
+    CheckEmptyHistory -->|Yes| ShowNoHistory[Show Message: No task history]
+    ShowNoHistory --> End3([End])
+    
+    CheckEmptyHistory -->|No| CalculateMetrics[Calculate Procrastination Metrics]
+    
+    CalculateMetrics --> CalcCompletionRate[Calculate Completion Rate]
+    CalcCompletionRate --> CalcOverdue[Count Overdue Tasks]
+    CalcOverdue --> CalcDelay[Calculate Average Delay Days]
+    CalcDelay --> CalcPending[Count High Priority Pending]
+    
+    CalcPending --> GetBaseScore[Calculate Base Procrastination Score]
+    GetBaseScore --> CheckCurrentTask{Current Task<br/>Title Provided?}
+    
+    CheckCurrentTask -->|Yes| CalculateSimilarity[Calculate Task Similarity]
+    CalculateSimilarity --> FindSimilar[Find Similar Tasks in History]
+    FindSimilar --> CalcSimilarRate[Calculate Similar Tasks Completion Rate]
+    CalcSimilarRate --> AdjustScore[Adjust Score Based on Similarity]
+    AdjustScore --> PrepareAIRequest
+    
+    CheckCurrentTask -->|No| PrepareAIRequest[Prepare AI Request<br/>with Metrics & Score]
+    
+    PrepareAIRequest --> AddToken[Add JWT Token]
+    AddToken --> CallPredictionAPI[Call Procrastination Prediction API]
+    
+    CallPredictionAPI --> VerifyToken{Token<br/>Valid?}
+    VerifyToken -->|No| AuthError[Show Auth Error]
+    AuthError --> RedirectLogin
+    
+    VerifyToken -->|Yes| SendToOpenAI[Send Metrics to OpenAI]
+    SendToOpenAI --> AnalyzePrediction[OpenAI Analyzes Context]
+    
+    AnalyzePrediction --> GenFactors[Generate Risk Factors]
+    GenFactors --> GenSuggestions[Generate Personalized Suggestions]
+    GenSuggestions --> ParsePrediction[Parse Prediction Response]
+    
+    ParsePrediction --> PredictionSuccess{Prediction<br/>Generated?}
+    PredictionSuccess -->|No| PredictionError[Show Prediction Error]
+    PredictionError --> End4([End])
+    
+    PredictionSuccess -->|Yes| CombineResults[Combine AI Insights with Metrics]
+    CombineResults --> DisplayPrediction[Display Prediction Results]
+    
+    DisplayPrediction --> ShowLikelihood[Show Likelihood Score<br/>0.0 - 1.0]
+    ShowLikelihood --> ShowRiskLevel[Show Risk Level<br/>Low/Medium/High]
+    ShowRiskLevel --> ShowFactors[Show Risk Factors List]
+    ShowFactors --> ShowSuggestions[Show Actionable Suggestions]
+    ShowSuggestions --> ShowMetrics[Show Calculated Metrics Summary]
+    
+    ShowMetrics --> UserAction{User<br/>Action?}
+    UserAction -->|View Task History| NavigateTasks[Navigate to Tasks]
+    UserAction -->|Refresh Prediction| LoadTaskHistory
+    UserAction -->|Create Task| NavigateCreate[Navigate to Create Task]
+    UserAction -->|Close| ClosePrediction[Close Prediction View]
+    
+    NavigateTasks --> End5([End])
+    NavigateCreate --> End6([End])
+    ClosePrediction --> End7([End])
+    
+    style Start fill:#90EE90
+    style End1 fill:#FFB6C1
+    style End2 fill:#FFB6C1
+    style End3 fill:#FFB6C1
+    style End4 fill:#FFB6C1
+    style End5 fill:#FFB6C1
+    style End6 fill:#FFB6C1
+    style End7 fill:#FFB6C1
+    style CheckAuth fill:#FFE4B5
+    style HistorySuccess fill:#FFE4B5
+    style CheckEmptyHistory fill:#FFE4B5
+    style CheckCurrentTask fill:#FFE4B5
+    style VerifyToken fill:#FFE4B5
+    style PredictionSuccess fill:#FFE4B5
+    style UserAction fill:#E6E6FA
+    style AnalyzePrediction fill:#87CEEB
+    style CalculateSimilarity fill:#DDA0DD
+
+
+

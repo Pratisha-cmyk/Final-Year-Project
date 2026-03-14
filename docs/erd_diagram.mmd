@@ -1,0 +1,70 @@
+erDiagram
+    USER {
+        ObjectId _id PK
+        string username UK
+        string email UK
+        string password_hash
+        datetime created_at
+    }
+    
+    TASK {
+        ObjectId _id PK
+        ObjectId user_id FK
+        string title
+        string description
+        string priority
+        string status
+        string category
+        int estimated_duration
+        date deadline
+        datetime created_at
+        datetime completed_at
+    }
+    
+    MOOD_HISTORY {
+        ObjectId _id PK
+        ObjectId user_id FK
+        string mood
+        float confidence
+        string text
+        datetime timestamp
+    }
+    
+    TASK_RECOMMENDATION {
+        ObjectId _id PK
+        ObjectId user_id FK
+        ObjectId task_id FK
+        string reasoning
+        string energy_level
+        datetime recommended_at
+    }
+    
+    PROCRASTINATION_PREDICTION {
+        ObjectId _id PK
+        ObjectId user_id FK
+        ObjectId task_id FK
+        float likelihood
+        string risk_level
+        array factors
+        array suggestions
+        float calculated_score
+        datetime predicted_at
+    }
+    
+    TASK_SIMILARITY {
+        ObjectId _id PK
+        ObjectId task_id FK
+        ObjectId similar_task_id FK
+        float similarity_score
+        datetime calculated_at
+    }
+    
+    USER ||--o{ TASK : "creates"
+    USER ||--o{ MOOD_HISTORY : "records"
+    USER ||--o{ TASK_RECOMMENDATION : "receives"
+    USER ||--o{ PROCRASTINATION_PREDICTION : "has"
+    TASK ||--o{ TASK_RECOMMENDATION : "recommended_in"
+    TASK ||--o{ PROCRASTINATION_PREDICTION : "predicted_for"
+    TASK ||--o{ TASK_SIMILARITY : "has_similarity"
+    TASK ||--o{ TASK_SIMILARITY : "similar_to"
+

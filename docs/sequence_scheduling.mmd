@@ -1,0 +1,16 @@
+sequenceDiagram
+    actor User
+    participant Frontend
+    participant API
+    participant Database
+    participant LLM
+    
+    User->>Frontend: View schedule
+    Frontend->>API: Get schedule request
+    API->>Database: Get pending tasks
+    Database-->>API: Tasks list
+    API->>LLM: Recommend tasks based on mood
+    LLM-->>API: Recommendations
+    API-->>Frontend: Schedule with recommendations
+    Frontend-->>User: Display adaptive schedule
+

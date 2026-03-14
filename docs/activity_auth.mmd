@@ -1,0 +1,63 @@
+flowchart TD
+    Start([User Opens App]) --> CheckAuth{Token in<br/>localStorage?}
+    
+    CheckAuth -->|No| ShowLogin[Show Login Page]
+    CheckAuth -->|Yes| VerifyToken[Verify Token with API]
+    
+    VerifyToken --> TokenValid{Token<br/>Valid?}
+    TokenValid -->|No| ShowLogin
+    TokenValid -->|Yes| ShowDashboard[Show Dashboard]
+    
+    ShowLogin --> UserChoice{User Action}
+    UserChoice -->|Register| RegisterForm[Show Registration Form]
+    UserChoice -->|Login| LoginForm[Show Login Form]
+    
+    RegisterForm --> FillReg[Enter username, email, password]
+    FillReg --> ValidateReg{Validate<br/>Form?}
+    ValidateReg -->|No| FillReg
+    ValidateReg -->|Yes| SubmitReg[Submit Registration]
+    SubmitReg --> RegAPI[Call Register API]
+    RegAPI --> CheckUser{User Exists?}
+    CheckUser -->|Yes| RegError[Show Error: Username/Email exists]
+    RegError --> RegisterForm
+    CheckUser -->|No| HashPass[Hash Password]
+    HashPass --> CreateUser[Create User in DB]
+    CreateUser --> GenToken[Generate JWT Token]
+    GenToken --> StoreReg[Store Token & User Info]
+    StoreReg --> ShowDashboard
+    
+    LoginForm --> FillLogin[Enter username/email, password]
+    FillLogin --> ValidateLogin{Validate<br/>Form?}
+    ValidateLogin -->|No| FillLogin
+    ValidateLogin -->|Yes| SubmitLogin[Submit Login]
+    SubmitLogin --> LoginAPI[Call Login API]
+    LoginAPI --> FindUser[Find User in DB]
+    FindUser --> UserFound{User<br/>Found?}
+    UserFound -->|No| LoginError[Show Error: Invalid credentials]
+    LoginError --> LoginForm
+    UserFound -->|Yes| VerifyPass{Password<br/>Valid?}
+    VerifyPass -->|No| LoginError
+    VerifyPass -->|Yes| GenTokenLogin[Generate JWT Token]
+    GenTokenLogin --> StoreLogin[Store Token & User Info]
+    StoreLogin --> ShowDashboard
+    
+    ShowDashboard --> Logout{User Clicks<br/>Logout?}
+    Logout -->|Yes| ClearToken[Clear Token from localStorage]
+    ClearToken --> CallLogout[Call Logout API]
+    CallLogout --> End([Redirect to Login])
+    Logout -->|No| ShowDashboard
+    
+    style Start fill:#90EE90
+    style End fill:#FFB6C1
+    style CheckAuth fill:#FFE4B5
+    style TokenValid fill:#FFE4B5
+    style UserChoice fill:#E6E6FA
+    style ValidateReg fill:#FFE4B5
+    style ValidateLogin fill:#FFE4B5
+    style CheckUser fill:#FFE4B5
+    style UserFound fill:#FFE4B5
+    style VerifyPass fill:#FFE4B5
+    style Logout fill:#FFE4B5
+
+
+

@@ -1,0 +1,6 @@
+# Register Page Description
+
+The registration page provides a secure and user-friendly interface for new users to create an account and gain access to the MoodStudy application. The page features a clean, centered form layout with four input fields: username, email, password, and password confirmation. The form implements comprehensive client-side validation to ensure data quality, including checks for password matching, minimum length requirements (username must be at least 3 characters, password must be at least 6 characters), and proper email format validation. Upon submission, the system performs server-side validation to verify that the username and email are unique and not already registered in the database. Once validated, the user's password is securely hashed using bcrypt encryption before being stored in the database, ensuring that plain-text passwords are never persisted. Upon successful registration, the system automatically generates a JSON Web Token (JWT) for the user and logs them in immediately, providing a seamless onboarding experience that redirects them directly to the application dashboard where they can begin using the mood detection and task management features.
+
+
+

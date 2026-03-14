@@ -1,0 +1,78 @@
+flowchart TD
+    Start([User Navigates to Schedule]) --> CheckAuth{User<br/>Authenticated?}
+    
+    CheckAuth -->|No| RedirectLogin[Redirect to Login]
+    RedirectLogin --> End1([End])
+    
+    CheckAuth -->|Yes| CheckMood{Current Mood<br/>Available?}
+    
+    CheckMood -->|No| PromptMood[Prompt User to Detect Mood First]
+    PromptMood --> NavigateMood[Navigate to Mood Detection]
+    NavigateMood --> End2([End])
+    
+    CheckMood -->|Yes| GetMood[Get Current Mood from State]
+    GetMood --> LoadPendingTasks[Load Pending Tasks from API]
+    
+    LoadPendingTasks --> LoadSuccess{Tasks<br/>Loaded?}
+    LoadSuccess -->|No| ShowLoadError[Show Error Loading Tasks]
+    ShowLoadError --> End3([End])
+    
+    LoadSuccess -->|Yes| CheckEmpty{Tasks<br/>Available?}
+    CheckEmpty -->|No| ShowEmpty[Show Empty State Message]
+    ShowEmpty --> End4([End])
+    
+    CheckEmpty -->|Yes| PrepareRequest[Prepare Schedule Request<br/>mood + tasks]
+    PrepareRequest --> AddToken[Add JWT Token]
+    AddToken --> CallScheduleAPI[Call Schedule API]
+    
+    CallScheduleAPI --> VerifyToken{Token<br/>Valid?}
+    VerifyToken -->|No| AuthError[Show Auth Error]
+    AuthError --> RedirectLogin
+    
+    VerifyToken -->|Yes| SendToOpenAI[Send Mood + Tasks to OpenAI]
+    SendToOpenAI --> AnalyzeRecommendations[OpenAI Analyzes Mood & Tasks]
+    
+    AnalyzeRecommendations --> RecSuccess{Recommendations<br/>Generated?}
+    RecSuccess -->|No| RecError[Show Recommendation Error]
+    RecError --> End5([End])
+    
+    RecSuccess -->|Yes| ParseRecommendations[Parse Recommendations]
+    ParseRecommendations --> FilterRecommended[Filter Recommended Tasks]
+    FilterRecommended --> FilterOther[Filter Other Tasks]
+    
+    FilterOther --> DisplaySchedule[Display Schedule View]
+    DisplaySchedule --> ShowRecommended[Show Recommended Tasks Section]
+    ShowRecommended --> ShowOther[Show Other Tasks Section]
+    ShowOther --> ShowReasoning[Show Reasoning Text]
+    ShowReasoning --> ShowEnergyLevel[Show Energy Level Indicator]
+    
+    ShowEnergyLevel --> UserAction{User<br/>Action?}
+    UserAction -->|Select Task| NavigateToTask[Navigate to Task Details]
+    UserAction -->|Update Mood| NavigateMood2[Navigate to Mood Detection]
+    UserAction -->|Refresh Schedule| LoadPendingTasks
+    UserAction -->|Go to Tasks| NavigateTasks[Navigate to Tasks Page]
+    
+    NavigateToTask --> End6([End])
+    NavigateMood2 --> End7([End])
+    NavigateTasks --> End8([End])
+    
+    style Start fill:#90EE90
+    style End1 fill:#FFB6C1
+    style End2 fill:#FFB6C1
+    style End3 fill:#FFB6C1
+    style End4 fill:#FFB6C1
+    style End5 fill:#FFB6C1
+    style End6 fill:#FFB6C1
+    style End7 fill:#FFB6C1
+    style End8 fill:#FFB6C1
+    style CheckAuth fill:#FFE4B5
+    style CheckMood fill:#FFE4B5
+    style LoadSuccess fill:#FFE4B5
+    style CheckEmpty fill:#FFE4B5
+    style VerifyToken fill:#FFE4B5
+    style RecSuccess fill:#FFE4B5
+    style UserAction fill:#E6E6FA
+    style AnalyzeRecommendations fill:#87CEEB
+
+
+
