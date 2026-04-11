@@ -1,8 +1,8 @@
 from collections import Counter
 
 MOOD_KEYWORDS = {
-    "happy": ["happy", "good", "great", "fine", "glad", "joyful"],
-    "sad": ["sad", "down", "upset", "depressed", "crying", "hurt"],
+    "happy": ["happy", "joy", "good", "great", "amazing"],
+    "sad": ["sad", "down", "unhappy", "depressed"],
     "anxious": ["anxious", "nervous", "worried", "panic", "uneasy"],
     "stressed": ["stressed", "overwhelmed", "pressure", "deadline", "burned out"],
     "calm": ["calm", "peaceful", "relaxed", "stable"],
@@ -10,7 +10,13 @@ MOOD_KEYWORDS = {
     "tired": ["tired", "sleepy", "exhausted", "drained"],
     "motivated": ["motivated", "focused", "determined", "productive"],
     "frustrated": ["frustrated", "annoyed", "angry", "stuck"],
-    "neutral": []
+    "neutral": ["okay", "fine", "normal"],
+
+    # New emotional states
+    "confused": ["confused", "unsure", "uncertain", "lost", "mixed up", "don't know how to feel"],
+    "overwhelmed": ["overwhelmed", "too much", "can't handle", "flooded"],
+    "conflicted": ["conflicted", "torn", "mixed feelings", "both happy and sad"],
+    "numb": ["numb", "empty", "feel nothing", "emotionless"]
 }
 
 POSITIVE_WORDS = ["good", "great", "happy", "productive", "motivated", "excited", "calm"]

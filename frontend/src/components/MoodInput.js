@@ -40,6 +40,11 @@ function MoodInput({ onMoodDetected }) {
       motivated: "💪",
       frustrated: "😤",
       neutral: "😐",
+      confused: "🤔",
+      uncertain: "🫤",
+      overwhelmed: "😵",
+      conflicted: "😕",
+      numb: "🫥",
     };
     return emojis[moodType] || "😐";
   };
@@ -56,6 +61,11 @@ function MoodInput({ onMoodDetected }) {
       motivated: "#00BCD4",
       frustrated: "#E91E63",
       neutral: "#9E9E9E",
+      confused: "#795548",
+      uncertain: "#607D8B",
+      overwhelmed: "#D32F2F",
+      conflicted: "#8E24AA",
+      numb: "#455A64",
     };
     return colors[moodType] || "#9E9E9E";
   };
@@ -128,11 +138,46 @@ function MoodInput({ onMoodDetected }) {
               <p style={{ margin: "0.5rem 0 0 0", color: "#666" }}>
                 Confidence: {(mood.confidence * 100).toFixed(0)}%
               </p>
+              {mood.secondary_mood && (
+                <p style={{ margin: "0.4rem 0 0 0", color: "#555" }}>
+                  <strong>Secondary Emotion:</strong> {mood.secondary_mood}
+                </p>
+              )}
             </div>
           </div>
 
-          {mood.reasoning && (
-            <p style={{ marginTop: "1rem", color: "#555" }}>{mood.reasoning}</p>
+          {mood.emotional_reflection && (
+            <div
+              style={{
+                marginTop: "1rem",
+                padding: "1rem",
+                backgroundColor: "#fff",
+                borderRadius: "8px",
+                border: "1px solid #ddd",
+              }}
+            >
+              <strong>AI Reflection</strong>
+              <p style={{ marginTop: "0.5rem", color: "#444" }}>
+                {mood.emotional_reflection}
+              </p>
+            </div>
+          )}
+
+          {mood.supportive_response && (
+            <div
+              style={{
+                marginTop: "1rem",
+                padding: "1rem",
+                backgroundColor: "#eef6ff",
+                borderRadius: "8px",
+                border: "1px solid #90caf9",
+              }}
+            >
+              <strong>Supportive Response</strong>
+              <p style={{ marginTop: "0.5rem", color: "#333" }}>
+                {mood.supportive_response}
+              </p>
+            </div>
           )}
 
           <div
@@ -145,12 +190,25 @@ function MoodInput({ onMoodDetected }) {
             }}
           >
             <p style={{ margin: "0.25rem 0", color: "#333" }}>
+              <strong>Emotional Clarity:</strong>{" "}
+              {mood.emotional_clarity || "N/A"}
+            </p>
+            <p style={{ margin: "0.25rem 0", color: "#333" }}>
+              <strong>Emotion Pattern:</strong> {mood.emotion_pattern || "N/A"}
+            </p>
+            <p style={{ margin: "0.25rem 0", color: "#333" }}>
               <strong>Local Mood Analysis:</strong> {mood.local_mood || "N/A"}
             </p>
             <p style={{ margin: "0.25rem 0", color: "#333" }}>
               <strong>GPT Mood Analysis:</strong> {mood.gpt_mood || "N/A"}
             </p>
           </div>
+
+          {mood.reasoning && (
+            <p style={{ marginTop: "1rem", color: "#555" }}>
+              <strong>Reasoning:</strong> {mood.reasoning}
+            </p>
+          )}
         </div>
       )}
     </div>

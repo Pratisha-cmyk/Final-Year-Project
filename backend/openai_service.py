@@ -8,7 +8,7 @@ client = OpenAI(api_key=Config.OPENAI_API_KEY)
 class OpenAIService:
     @staticmethod
     def detect_mood(text):
-        """Detect user mood using hybrid analysis: local keyword logic + OpenAI"""
+        """Detect user mood using hybrid analysis: local keyword logic + OpenAI + emotional interpretation"""
         try:
             local_result = analyze_text_locally(text)
 
@@ -17,15 +17,29 @@ class OpenAIService:
                 messages=[
                     {
                         "role": "system",
-                        "content": "You are a mood detection expert. Analyze the user's text and return ONLY a JSON object with: {\"mood\": \"one of: happy, sad, anxious, stressed, calm, excited, tired, motivated, frustrated, neutral\", \"confidence\": 0.0-1.0, \"reasoning\": \"brief explanation\"}"
+                        "content": """
+    You are an emotional understanding assistant.
+
+    Analyze the user's text and return ONLY a JSON object with:
+    {
+    "mood": "one of: happy, sad, anxious, stressed, calm, excited, tired, motivated, frustrated, neutral, confused, uncertain, overwhelmed, conflicted, numb",
+    "secondary_mood": "optional secondary emotion or null",
+    "confidence": 0.0-1.0,
+    "emotional_clarity": "high/medium/low",
+    "emotion_pattern": "clear/mixed/uncertain/ambiguous/numb",
+    "reasoning": "brief explanation",
+    "emotional_reflection": "a human-like interpretation of the user's emotional state",
+    "supportive_response": "a short empathetic supportive response"
+    }
+    """
                     },
                     {
                         "role": "user",
-                        "content": f"Analyze the mood from this text: {text}"
+                        "content": f"Analyze the emotional state from this text: {text}"
                     }
                 ],
                 response_format={"type": "json_object"},
-                temperature=0.3
+                temperature=0.4
             )
 
             gpt_result = json.loads(response.choices[0].message.content)
@@ -37,18 +51,19 @@ class OpenAIService:
             matched_keywords = local_result.get("matched_keywords", [])
             sentiment_score = local_result.get("sentiment_score", 0)
 
-            negative_keywords = ["stressed", "overwhelmed", "tired", "sad", "anxious", "frustrated", "lethargic"]
+            negative_keywords = [
+                "stressed", "overwhelmed", "tired", "sad", "anxious",
+                "frustrated", "lethargic", "drained", "exhausted"
+            ]
 
-            if any(word in text.lower() for word in negative_keywords):
+            if any(word in text.lower() for word in negative_keywords) and matched_keywords:
                 final_mood = local_mood
                 final_confidence = local_confidence
-                reasoning = f"Local emotional keywords strongly indicate '{local_mood}'. Detected keywords: {', '.join(matched_keywords) if matched_keywords else 'none'}."
-
+                reasoning = f"Local emotional keywords strongly indicate '{local_mood}'. Detected keywords: {', '.join(matched_keywords)}."
             elif local_mood == gpt_mood:
                 final_mood = gpt_mood
                 final_confidence = min(round((local_confidence + gpt_confidence) / 2 + 0.1, 2), 0.95)
                 reasoning = f"OpenAI and local keyword analysis both suggest '{final_mood}'. Keywords detected: {', '.join(matched_keywords) if matched_keywords else 'none'}."
-
             else:
                 final_mood = gpt_mood
                 final_confidence = round((gpt_confidence + local_confidence) / 2, 2)
@@ -56,8 +71,19 @@ class OpenAIService:
 
             return {
                 "mood": final_mood,
+                "secondary_mood": gpt_result.get("secondary_mood"),
                 "confidence": final_confidence,
+                "emotional_clarity": gpt_result.get("emotional_clarity", "medium"),
+                "emotion_pattern": gpt_result.get("emotion_pattern", "clear"),
                 "reasoning": reasoning,
+                "emotional_reflection": gpt_result.get(
+                    "emotional_reflection",
+                    f"The user seems to be experiencing {final_mood} emotions."
+                ),
+                "supportive_response": gpt_result.get(
+                    "supportive_response",
+                    "It's okay to take a moment to understand how you're feeling."
+                ),
                 "local_mood": local_mood,
                 "local_confidence": local_confidence,
                 "gpt_mood": gpt_mood,
@@ -67,13 +93,25 @@ class OpenAIService:
             }
 
         except Exception as e:
-            local_result = analyze_text_locally(text)
+            print("Mood detection error:", e)
+
+            try:
+                local_result = analyze_text_locally(text)
+            except Exception:
+                local_result = {}
+
+            fallback_mood = local_result.get("local_mood", "neutral")
 
             return {
-                "mood": local_result.get("local_mood", "neutral"),
+                "mood": fallback_mood,
+                "secondary_mood": None,
                 "confidence": local_result.get("local_confidence", 0.4),
-                "reasoning": f"Fallback to local analysis because OpenAI failed: {str(e)}",
-                "local_mood": local_result.get("local_mood", "neutral"),
+                "emotional_clarity": "low",
+                "emotion_pattern": "ambiguous",
+                "reasoning": f"Fallback to local analysis because mood detection failed: {str(e)}",
+                "emotional_reflection": f"The text suggests a possibly {fallback_mood} emotional state, but the emotional expression is not fully clear.",
+                "supportive_response": "That's okay. Emotions can sometimes be difficult to identify clearly.",
+                "local_mood": fallback_mood,
                 "local_confidence": local_result.get("local_confidence", 0.4),
                 "gpt_mood": "unavailable",
                 "gpt_confidence": 0.0,

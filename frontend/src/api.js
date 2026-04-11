@@ -60,6 +60,9 @@ export const getTask = (taskId) => API.get(`/tasks/${taskId}`);
 // Task extraction
 export const extractTasks = (text) => API.post('/tasks/extract', { text });
 
+export const decideTasks = (original_text, answers) =>
+  API.post("/tasks/decide", { original_text, answers });
+
 // Scheduling
 export const getSchedule = (mood) => API.post('/tasks/schedule', { mood });
 
